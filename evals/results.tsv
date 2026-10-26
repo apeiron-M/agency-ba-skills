@@ -25,3 +25,6 @@ d915725	h1	developer	0.857		2	0	0	keep	health fixes: self-contained helpers, sho
 59b734b	batch2	reviewer	1.0		2	0	0	keep	ba-recipe 9e02633, arch-scope aed08a5, dev-gate-reply 428aa98, coord-drafted cd98816, rev-concise 59b734b
 59b734b	batch2	coordinator	1.0		2	0	0	discard	ba-recipe 9e02633, arch-scope aed08a5, dev-gate-reply 428aa98, coord-drafted cd98816, rev-concise 59b734b
 59b734b	batch2	developer	1.0		2	0	0	keep	ba-recipe 9e02633, arch-scope aed08a5, dev-gate-reply 428aa98, coord-drafted cd98816, rev-concise 59b734b
+690b0ad	batch3	business-analyst	0.882		4	0	0	superseded by batch4	arch-recipe 021de7f+690b0ad, ba-no-durations fcb24d5, coord-concise b1891c3 (on top of kept batch 2)
+690b0ad	batch3	architect	0.911		4	0	0	keep	arch-recipe 021de7f+690b0ad, ba-no-durations fcb24d5, coord-concise b1891c3 (on top of kept batch 2)
+690b0ad	batch3	coordinator	1.0		2	0	0	keep	arch-recipe 021de7f+690b0ad, ba-no-durations fcb24d5, coord-concise b1891c3 (on top of kept batch 2)
