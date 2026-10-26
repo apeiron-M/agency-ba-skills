@@ -64,6 +64,8 @@ Read the questions table in the discovery register. For each sent but unanswered
 
 Draft from [escalation-templates.md](references/escalation-templates.md): direct, specific, tied to the event that drives the date, assuming good intent. Levels: **nudge** (3 days before), **urgent** (1 day before), **escalate** (past due or blocking the critical path; offer options: new date, workaround, scope change). Client-facing messages are more formal than internal ones. **The human reviews and sends.**
 
+In any register update, mark these messages "drafted, not sent". Only the human records that a message went out.
+
 ### 5. Session readiness (2 business days before a client session, presentation, demo or handover)
 
 ```
