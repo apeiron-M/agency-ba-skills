@@ -24,7 +24,7 @@ Score = share of rubric checks passed (plus the deterministic "no em dash" check
 3. Make **one** change to fix it, matched to the failure (superpowers): rule ignored under pressure → explicit prohibition; right rule but wrong output shape → a positive recipe or template field; missing element → required field in the template.
 4. Commit: `git commit -am "exp: <change>"`.
 5. Re-run only the affected stage: `python3 bench.py --stages <stage> --variants skill --tag <exp> --desc "<change>"`.
-6. Keep the commit if the stage score improves and no check that passed every time now fails. Otherwise `git reset --hard HEAD~1`. Record the status in `results.tsv` either way.
+6. Keep the commit if the stage score improves and no check that passed every time now fails, **or** if the score holds (within one check) while output length or run time drops by 20 percent or more: efficiency is an explicit goal of this pipeline. Read the judge's evidence before calling a dip a regression; a dip whose quoted evidence satisfies the check is judge noise. Otherwise revert the commit. Record the status in `results.tsv` either way.
 7. **Simplicity criterion**: equal score with less text is a win. Removing guidance that the control already satisfies is a good experiment.
 8. A run that crashes, times out (10 minutes) or produces under 200 characters scores 0 and is logged as a crash.
 

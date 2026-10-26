@@ -107,6 +107,18 @@ Order the stories so each slice is usable on its own and **the riskiest assumpti
 
 Write `docs/specs/{initiative}-handover.md` (or the repo's equivalent) from [handover-template.md](references/handover-template.md). The test: a developer can answer, without asking you, **what to build first, for whom, how to know it is done, what can go wrong, where the data comes from and goes, and what is still open.**
 
+**Proposal depth: the pack is this, in this order, about 2,500 words.** Follow the repo's language rules ().
+
+1. **Key flow**: numbered steps, an actor per step, what each system step replaces today, and a Mermaid diagram.
+2. **3 to 5 stories in full**, the ones carrying the most value or risk. Each: the "As a / I want / so that" line; Traces to FR and P; 3 to 6 criteria, **every one written as Given / When / Then**, including **at least one criterion where something is refused or fails, and what the user sees**; 2 to 4 edge cases, each with its expected behaviour. Never in a criterion: fast, easy, intuitive, readable, works, correctly, properly, user-friendly, as expected, the same way.
+3. **Other stories**: one line each. Every story row traces to an FR; an implied need is never a story.
+4. **States** of the core entity, with allowed transitions.
+5. **Data**: entities and relationships in plain words, in a short table.
+6. **Integrations**: per outside system, what flows, the source of truth, and the behaviour on failure.
+7. **Implied needs and open questions**: one table, each row with an owner. Anything the requirements do not state lives only here.
+8. **Decisions for the tech lead**: each decision and what drives it, without recommending an option.
+9. **What we need from the client**.
+
 ### Step 9: Handoff
 
 1. Run `agency-reviewer` (handover readiness and developer walkthrough rehearsal) before the pack goes to the team. **Do not call the pack ready without that result**: evidence before claims.
