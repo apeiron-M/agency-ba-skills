@@ -1,0 +1,1 @@
+I am the business analyst on an agency engagement. Scope is agreed with the client; the requirements are in requirements.md in this folder. Write the developer handover the delivery team will build from. It is for a first-release proposal, so focus on the key flow and the 3 to 5 most important user stories.

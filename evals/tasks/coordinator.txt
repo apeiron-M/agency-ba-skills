@@ -1,0 +1,1 @@
+I am the business analyst on an agency engagement. Today is Monday 2026-11-02. Our dependency register is in dependencies.md in this folder, and the client workshop is on Thursday 2026-11-05. Check where things stand and prepare whatever I need to do today.
