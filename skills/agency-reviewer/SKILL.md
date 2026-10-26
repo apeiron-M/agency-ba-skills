@@ -78,6 +78,8 @@ Play the client. Ask the five questions they are most likely to push on: why is 
 
 Update or create `docs/features/{feature}.md`: what it does today, roles, rules and states, integrations, known limits, last updated. Mirror reality; written so a new team member understands it in two minutes.
 
+**Keep the report under about 800 words**: one line per finding (location, problem, proposed fix), then the traceability summary and the verdict. Do not restate the pack.
+
 ## Report format
 
 ```
