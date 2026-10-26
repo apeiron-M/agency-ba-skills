@@ -15,11 +15,11 @@ f20f7c2	baseline-v3	architect	0.838	0.294	4	2	0	rejudge	baseline outputs re-scor
 f20f7c2	baseline-v3	reviewer	1.0	0.923	2	1	0	rejudge	baseline outputs re-scored: rubric v2 + majority of 3 judge votes (reference for experiments)
 f20f7c2	baseline-v3	coordinator	0.95	1.0	2	1	0	rejudge	baseline outputs re-scored: rubric v2 + majority of 3 judge votes (reference for experiments)
 f20f7c2	baseline-v3	developer	0.857	0.143	2	1	0	rejudge	baseline outputs re-scored: rubric v2 + majority of 3 judge votes (reference for experiments)
-d915725	h1	business-analyst	0.882		4	0	0	keep	health fixes: self-contained helpers, short descriptions, superpowers refs, no origin refs
-d915725	h1	architect	0.897		4	0	0	keep	health fixes: self-contained helpers, short descriptions, superpowers refs, no origin refs
-d915725	h1	reviewer	1.0		2	0	0	keep	health fixes: self-contained helpers, short descriptions, superpowers refs, no origin refs
-d915725	h1	coordinator	1.0		2	0	0	keep	health fixes: self-contained helpers, short descriptions, superpowers refs, no origin refs
-d915725	h1	developer	0.857		2	0	0	keep	health fixes: self-contained helpers, short descriptions, superpowers refs, no origin refs
+d915725	h1	business-analyst	0.882		4	0	0	keep	health fixes: self-contained helpers, short descriptions, superpowers refs
+d915725	h1	architect	0.897		4	0	0	keep	health fixes: self-contained helpers, short descriptions, superpowers refs
+d915725	h1	reviewer	1.0		2	0	0	keep	health fixes: self-contained helpers, short descriptions, superpowers refs
+d915725	h1	coordinator	1.0		2	0	0	keep	health fixes: self-contained helpers, short descriptions, superpowers refs
+d915725	h1	developer	0.857		2	0	0	keep	health fixes: self-contained helpers, short descriptions, superpowers refs
 59b734b	batch2	business-analyst	0.882		4	0	0	keep	ba-recipe 9e02633, arch-scope aed08a5, dev-gate-reply 428aa98, coord-drafted cd98816, rev-concise 59b734b
 59b734b	batch2	architect	0.867		4	0	0	discard	ba-recipe 9e02633, arch-scope aed08a5, dev-gate-reply 428aa98, coord-drafted cd98816, rev-concise 59b734b
 59b734b	batch2	reviewer	1.0		2	0	0	keep	ba-recipe 9e02633, arch-scope aed08a5, dev-gate-reply 428aa98, coord-drafted cd98816, rev-concise 59b734b
@@ -28,3 +28,4 @@ d915725	h1	developer	0.857		2	0	0	keep	health fixes: self-contained helpers, sho
 690b0ad	batch3	business-analyst	0.882		4	0	0	superseded by batch4	arch-recipe 021de7f+690b0ad, ba-no-durations fcb24d5, coord-concise b1891c3 (on top of kept batch 2)
 690b0ad	batch3	architect	0.911		4	0	0	keep	arch-recipe 021de7f+690b0ad, ba-no-durations fcb24d5, coord-concise b1891c3 (on top of kept batch 2)
 690b0ad	batch3	coordinator	1.0		2	0	0	keep	arch-recipe 021de7f+690b0ad, ba-no-durations fcb24d5, coord-concise b1891c3 (on top of kept batch 2)
+3d195bc	batch4	business-analyst	0.941		4	0	0	keep	ba-no-durations fcb24d5 + ba-questions (business questions only, measures capped at 5), judged together vs batch2

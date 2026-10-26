@@ -31,3 +31,9 @@ Score = share of rubric checks passed (plus the deterministic "no em dash" check
 ## Budget
 
 Each experiment costs real model runs. Stop at the agreed budget, or when three experiments in a row are discarded, and report.
+
+## Notes for the next revision
+
+- **Print mode has no Skill tool or Write tool here.** Stage skills load through their slash command, but cannot call other skills, so every stage must be self-contained and read helpers by file path. `simulate.py` writes files through shell commands in accept-edits mode.
+- **Rubric conflict to resolve:** A16 ("no dated project plan") fails on success-measure targets with a time window, which A12 requires. Exempt success-measure targets in the next rubric version and re-run the baseline.
+- **Judge noise:** single judge calls flipped checks on identical outputs; keep `--votes 3` or more.
