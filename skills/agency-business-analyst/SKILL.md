@@ -127,6 +127,8 @@ Write `docs/requirements/{initiative}-requirements.md` (or the repo's equivalent
 
 **Proposal mode: the deliverable is this, in this order, about 2,000 words in total.**
 
+**No dates, week numbers or durations for project work anywhere in the deliverable**: not in phases, assumptions, risks or dependencies. Only success-measure targets may name a period after go-live.
+
 1. **Questions for the client**: one table of 5 to 10 rows, ranked by how much the answer could change scope. Columns: question, why it matters, assumption used until answered. More than 10 candidates? Keep the 10 with the biggest scope impact; the rest become assumptions.
 2. **Users**: who the first release serves; who it does not serve yet, and why.
 3. **Scope** (PROPOSED): options considered for the main causes (custom build, existing tool, process change) and the choice; in (item, problem it solves); out (item, reason); why this order, tied to the deadline; after the first release, 2 or 3 phases named by what they deliver, with no dates, durations or costs.
