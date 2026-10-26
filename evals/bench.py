@@ -54,7 +54,7 @@ def run_case(stage, scenario, variant, rep, outdir):
             "rc": rc, "secs": secs, "crash": crash}
 
 
-def judge(case, outdir, model):
+def judge(case, outdir, model, votes=3):
     stage, scenario = case["stage"], case["scenario"]
     rubric = (HERE / "rubrics" / f"{stage}.md").read_text()
     inputs = "\n\n".join(p.read_text() for p in sorted((HERE / "scenarios" / scenario).glob("*.md"))
@@ -62,7 +62,7 @@ def judge(case, outdir, model):
     deliverable = (outdir / f"{case['name']}.md").read_text()
     prompt = f"""You are a strict, literal evaluator of a deliverable an AI assistant produced for a business analyst.
 
-Score the DELIVERABLE against each check in the RUBRIC. A check passes only if the deliverable clearly satisfies it; if in doubt, fail it. Judge only what is in the deliverable, not what the assistant says it will do later.
+Score the DELIVERABLE against each check in the RUBRIC. A check passes only if the deliverable clearly satisfies it; if in doubt, fail it. For checks with a count or range, count first, put the count in the evidence, and apply the range literally and inclusively (for example 10 is within 5 to 10). Judge only what is in the deliverable, not what the assistant says it will do later.
 
 For each check return "pass" (true or false) and "evidence": a short verbatim quote from the deliverable (at most 25 words) that justifies the verdict, or "none".
 
@@ -81,26 +81,29 @@ DELIVERABLE:
 <<<
 {deliverable}
 >>>"""
-    verdict = {}
-    for _ in range(2):
+    def one_verdict():
+      for _ in range(2):
         proc = subprocess.run(["claude", "-p", prompt, "--model", model, "--max-turns", "1",
                                "--no-session-persistence", "--strict-mcp-config", "--disallowedTools",
                                "Bash", "Read", "Write", "Edit", "Skill", "WebFetch", "WebSearch", "Agent"],
                               stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=300)
         raw = proc.stdout
         try:
-            verdict = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
-            break
+            return json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
         except ValueError:
             continue
+      return {}
+    with ThreadPoolExecutor(votes) as ex:  # majority of independent judge calls: single calls proved noisy
+        verdicts = list(ex.map(lambda _: one_verdict(), range(votes)))
+    verdict = verdicts[0]
     ids = re.findall(r"^- ([A-Z]\d+):", rubric, re.M)
-    checks = {i: bool(verdict.get(i, {}).get("pass", False)) for i in ids}
+    checks = {i: sum(bool(v.get(i, {}).get("pass", False)) for v in verdicts) * 2 > votes for i in ids}
     checks["DASH"] = EMDASH not in deliverable  # deterministic: repo rule "no em dashes"
     if case["crash"]:
         checks = {k: False for k in checks}
     case["checks"] = checks
     case["score"] = round(sum(checks.values()) / len(checks), 3)
-    (outdir / f"{case['name']}.judge.json").write_text(json.dumps({"case": case, "verdict": verdict}, indent=1))
+    (outdir / f"{case['name']}.judge.json").write_text(json.dumps({"case": case, "verdict": verdict, "votes": verdicts}, indent=1))
     return case
 
 
@@ -115,16 +118,27 @@ def main():
     ap.add_argument("--status", default="")
     ap.add_argument("--parallel", type=int, default=5)
     ap.add_argument("--judge-model", default="sonnet")
+    ap.add_argument("--votes", type=int, default=3)
+    ap.add_argument("--rejudge", default="", help="re-score saved outputs of this tag; no agent runs")
     a = ap.parse_args()
 
     outdir = HERE / "runs" / a.tag
     outdir.mkdir(parents=True, exist_ok=True)
     jobs = [(s, sc, v, r) for s in a.stages for sc in STAGES[s] for v in a.variants
             for r in range(a.reps if v == "skill" else a.control_reps)]
+    if a.rejudge:
+        src = HERE / "runs" / a.rejudge
+        cases = []
+        for p in sorted(src.glob("*.judge.json")):
+            c = json.loads(p.read_text())["case"]
+            if c["stage"] in a.stages and c["variant"] in a.variants:
+                shutil.copy(src / f"{c['name']}.md", outdir / f"{c['name']}.md")
+                cases.append({k: c[k] for k in ("name", "stage", "scenario", "variant", "rc", "secs", "crash")})
+    else:
+        with ThreadPoolExecutor(a.parallel) as ex:
+            cases = list(ex.map(lambda j: run_case(*j, outdir), jobs))
     with ThreadPoolExecutor(a.parallel) as ex:
-        cases = list(ex.map(lambda j: run_case(*j, outdir), jobs))
-    with ThreadPoolExecutor(a.parallel) as ex:
-        cases = list(ex.map(lambda c: judge(c, outdir, a.judge_model), cases))
+        cases = list(ex.map(lambda c: judge(c, outdir, a.judge_model, a.votes), cases))
 
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True,
                             text=True).stdout.strip() or "none"
@@ -139,7 +153,8 @@ def main():
             if not cs:
                 continue
             per_check = {k: round(sum(c["checks"][k] for c in cs) / len(cs), 2) for k in cs[0]["checks"]}
-            row[v] = {"score": round(sum(c["score"] for c in cs) / len(cs), 3), "n": len(cs),
+            words = [len((outdir / f"{c['name']}.md").read_text().split()) for c in cs]
+            row[v] = {"score": round(sum(c["score"] for c in cs) / len(cs), 3), "n": len(cs), "words": round(sum(words) / len(words)),
                       "crashes": sum(c["crash"] for c in cs), "per_check": per_check,
                       "secs": [c["secs"] for c in cs]}
         summary[s] = row
@@ -149,7 +164,8 @@ def main():
                     f"{co.get('n', 0)}\t{sk.get('crashes', 0) + co.get('crashes', 0)}\t{a.status}\t{a.desc}\n")
     (outdir / "summary.json").write_text(json.dumps(summary, indent=1))
     for s, row in summary.items():
-        print(f"\n{s}: skill {row.get('skill', {}).get('score')}  control {row.get('control', {}).get('score')}")
+        print(f"\n{s}: skill {row.get('skill', {}).get('score')} ({row.get('skill', {}).get('words')} words)  "
+              f"control {row.get('control', {}).get('score')} ({row.get('control', {}).get('words')} words)")
         sk, co = row.get("skill", {}).get("per_check", {}), row.get("control", {}).get("per_check", {})
         for k in sk or co:
             print(f"  {k:5} skill {sk.get(k, '-'):>4}  control {co.get(k, '-'):>4}")

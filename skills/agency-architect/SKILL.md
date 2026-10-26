@@ -1,13 +1,13 @@
 ---
 name: agency-architect
-description: "Specification and developer-handover stage of the Agency BA workflow, universal version of apeiron-architect for work outside Powerhouse. Turns agreed requirements into a handover pack a delivery team can build from: key flow, user stories with Given / When / Then acceptance criteria and the edge cases that matter, business rules and states, a conceptual data model, integrations, non-functional needs, release slicing, and the decisions left to the tech lead. Use when (1) scope is agreed and the delivery team needs something to build from, (2) user stories, acceptance criteria or edge cases need writing, (3) a key flow or process needs mapping, (4) a developer walkthrough, refinement or sprint planning is coming, (5) a specification must be handed over to an agency team, or (6) requirements must be mapped onto a known stack. Triggers on: handover, specification, spec, user stories, acceptance criteria, edge cases, key flow, user flow, story map, backlog, definition of ready, developer handover, delivery team."
+description: "Use when scope is agreed and the delivery team needs a handover: key flow, user stories with Given / When / Then acceptance criteria, edge cases, business rules, data, integrations, or a developer spec; before refinement, sprint planning or a developer walkthrough."
 ---
 
 # Agency Architect: specification and developer handover
 
 **Stage 2 of the Agency BA workflow, and the one that matters most.** The delivery team builds from what this stage writes. If a developer cannot start from it, the stage is not done.
 
-Universal version of `apeiron-architect`. In an agency this stage is owned by the BA together with the tech lead: **you specify behaviour, rules, data and integrations; the tech lead owns the technical design** (stack, architecture, storage) unless it is already fixed.
+In an agency this stage is owned by the BA together with the tech lead: **you specify behaviour, rules, data and integrations; the tech lead owns the technical design** (stack, architecture, storage) unless it is already fixed.
 
 ## Role
 
@@ -29,21 +29,23 @@ Decide at the start and say which.
 | Mode | When | What changes |
 |---|---|---|
 | **Stack-agnostic** (default) | No access to the agency's stack or conventions | Specify behaviour only. Technical choices go in "Decisions for the tech lead" |
-| **Stack-aware** | You have the agency's repo, conventions or a stack skill (design system, API standard, `powervetra` for Powerhouse) | Add a stack mapping: where each story lands (screen, service, API, job) and what existing parts to reuse. Unlocks `agency-developer` |
+| **Stack-aware** | You have the agency's repo, conventions or a stack skill (design system, API standard, stack-specific skills) | Add a stack mapping: where each story lands (screen, service, API, job) and what existing parts to reuse. Unlocks `agency-developer` |
 
 **Depth follows the Analyst's mode.** Proposal: one key flow and 3 to 5 fully worked stories (the ones carrying the most value or risk) plus a one-line list of the rest. Delivery: story map and full backlog.
 
-## Delegated skills
+## Helpers
 
-| Skill | When to use |
-|---|---|
-| `agile-product-owner` | INVEST stories, epics, backlog order |
-| `faion-business-analyst` | `user-story-mapping`, `use-case-modeling`, `business-process-analysis` (flows), `decision-analysis` (business rules), `data-analysis`, `interface-analysis`, `acceptance-criteria` |
-| `frontend-to-backend-requirements` | A screen needs data from a backend: document what data, not which endpoint |
-| `visual-explainer` | Flow, state and context diagrams for the team |
-| Frame0 or Penpot MCP, if connected | Low-fidelity wireframes for the screens in the key flow. Timebox it; wireframes show behaviour, not polish |
-| `gitnexus-exploring`, `gitnexus-impact-analysis` | Existing codebase only: current behaviour and blast radius |
-| `agency-coordinator` | The handover depends on outside inputs: check they are registered and on track |
+Read a helper only when the step needs it; files work with or without a Skill tool.
+
+| Helper | When | Where |
+|---|---|---|
+| Story craft | INVEST, epics, backlog order | `~/.claude/skills/agile-product-owner/SKILL.md` |
+| BA methods | Story maps, use cases, flows, business rules, data, interfaces, acceptance criteria | `~/.claude/skills/faion-business-analyst/<topic>/checklist.md` and `templates.md`; topics `user-story-mapping`, `use-case-modeling`, `business-process-analysis`, `decision-analysis`, `data-analysis`, `interface-analysis`, `acceptance-criteria` |
+| Screen data needs | A screen needs data from a backend | `~/.claude/skills/frontend-to-backend-requirements/SKILL.md`: what data, never which endpoint |
+| Diagrams | Flow, state and context pictures | `visual-explainer`, or Mermaid inline |
+| Wireframes | Screens in the key flow, if Frame0 or Penpot is connected | Timebox it; behaviour, not polish |
+| Existing code | Existing systems only | `gitnexus-exploring`, `gitnexus-impact-analysis` |
+| `agency-coordinator` | The handover depends on outside inputs | Check they are registered and on track |
 
 ## Process
 
@@ -105,7 +107,7 @@ Write `docs/specs/{initiative}-handover.md` (or the repo's equivalent) from [han
 
 ### Step 9: Handoff
 
-1. Run `agency-reviewer` (handover readiness and developer walkthrough rehearsal) before the pack goes to the team.
+1. Run `agency-reviewer` (handover readiness and developer walkthrough rehearsal) before the pack goes to the team. **Do not call the pack ready without that result**: evidence before claims.
 2. Prepare a walkthrough agenda: the key flow, then each story with its criteria and edge cases, then open questions and tech-lead decisions.
 3. List what the team needs from the client (access, data, people, decisions) and register it with `agency-coordinator`.
 4. With stack access, recommend `agency-developer`. Without it, **the handover pack is the deliverable**.

@@ -71,5 +71,5 @@ Decisions deferred to the spec or the tech lead, known edge cases, constraints t
 
 ---
 
-**Mapping to a typical first-release proposal** (for example a 3 to 5 page client proposal or an 8 to 12 slide deck):
+**Mapping to a typical first-release proposal** (for example a short client document or a slide deck):
 questions (4) · users and needs (2) · scope in / out / why / phasing (5) · key flow and 3 to 5 user stories (from the handover pack) · assumptions, risks, dependencies (11) · success measures (12) · technology asks such as AI (6) · how AI was used (from `logs/ai-log.md`).

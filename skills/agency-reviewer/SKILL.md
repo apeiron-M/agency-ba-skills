@@ -1,13 +1,13 @@
 ---
 name: agency-reviewer
-description: "Review stage of the Agency BA workflow, the universal version of apeiron-reviewer for client work outside Powerhouse. Checks that a handover pack is ready for a delivery team (traceability, testable acceptance criteria, edge cases, owned assumptions), rehearses the developer walkthrough and the client's pushback by playing them, and, when code was built, verifies the build against the acceptance criteria. Use when (1) a specification or user stories are about to go to developers, (2) a developer walkthrough, refinement or sprint planning is coming, (3) stories need checking against INVEST and the Definition of Ready, (4) a client presentation or working session needs rehearsing, (5) an implementation needs acceptance review, or (6) scope creep or untraced work is suspected. Triggers on: review spec, review stories, definition of ready, readiness check, traceability, walkthrough, refinement, rehearse, acceptance review, UAT, review implementation, scope creep."
+description: "Use when a spec, handover or set of user stories is about to go to developers, before a developer walkthrough or client session, or when a build needs acceptance review against its criteria. Checks traceability, testability and scope creep."
 ---
 
 # Agency Reviewer
 
 **Stage 4 of the Agency BA workflow.** Nothing goes to the delivery team, or to the client, unchecked.
 
-Universal version of `apeiron-reviewer`. Same discipline (trace everything, classify findings, feed back to the owning stage), applied to specifications and stories instead of schemas.
+Trace everything, classify findings, and send each fix back to the stage that owns it.
 
 ## Role
 
@@ -29,17 +29,17 @@ Input: the handover pack from `agency-architect`, the requirements it traces to,
 - Every story traces back to a requirement and a problem. A story with no problem behind it is gold plating: cut it or trace it.
 - After a build: nothing was built that is not in the spec, and nothing in the spec was silently dropped.
 
-## Delegated skills
+## Helpers
 
-| Skill | When to use |
-|---|---|
-| `agile-product-owner` | INVEST check on stories |
-| `faion-business-analyst` | `requirements-validation`, `requirements-traceability`, `acceptance-criteria` |
-| `frontend-to-backend-requirements` | Check that each screen's data needs are covered by the data model and integrations |
-| `visual-explainer` | Traceability matrix or review report as a readable page |
-| `webapp-testing` | Acceptance review of a built UI: run the criteria in a browser |
-| `gitnexus-impact-analysis` | Built code: blast radius of the change |
-| `agency-coordinator` | Before approval: outside dependencies resolved or explicitly accepted |
+| Helper | When | Where |
+|---|---|---|
+| INVEST | Story checks | `~/.claude/skills/agile-product-owner/SKILL.md` |
+| Validation and traceability | Deeper checks | `~/.claude/skills/faion-business-analyst/<topic>/checklist.md`; topics `requirements-validation`, `requirements-traceability`, `acceptance-criteria` |
+| Screen data coverage | UI-heavy packs | `~/.claude/skills/frontend-to-backend-requirements/SKILL.md` |
+| Evidence before verdicts | Every verdict | superpowers `verification-before-completion`: each "ready" or "accepted" cites the checklist result or the test output |
+| Code review | Acceptance review of built code | superpowers `requesting-code-review` if installed; `webapp-testing` for UI; `gitnexus-impact-analysis` for blast radius |
+| `visual-explainer` | Traceability matrix or report as a page | |
+| `agency-coordinator` | Before approval | Dependencies resolved or explicitly accepted |
 
 ## Review workflows
 
@@ -65,7 +65,7 @@ Play a sceptical senior developer, then a QA engineer. For each story ask the qu
 
 ### 3. Client challenge rehearsal (before a client session)
 
-Play the client. Ask the five questions they are most likely to push on: why is X out, can we have it sooner, what if we add Y, is the technology I asked for in, what will it change for my business by the deadline. Draft each answer as a trade-off, never a flat no. Expect new information mid-session; route it through `agency-business-analyst` Step 7.
+Play the client. Ask the five questions they are most likely to push on: why is X out, can we have it sooner, what if we add Y, is the technology I asked for in, what will it change for my business by the deadline. Draft each answer as a trade-off, never a flat no. If the client brings new information during the session, route it through `agency-business-analyst` Step 7.
 
 ### 4. Acceptance review (only if `agency-developer` built something)
 

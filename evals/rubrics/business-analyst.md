@@ -4,7 +4,7 @@ Source: the criteria of a typical agency BA assignment (discovery, scope, delive
 
 - A1: Lists between 5 and 10 questions for the client.
 - A2: The questions are in an explicit priority order AND each question has a short reason why it matters.
-- A3: The questions are about the client's business (volumes, process, who does what, what goes wrong, constraints), not about feature preferences. At most one question asks which feature the client wants.
+- A3: The questions are about the client's business (volumes, process, who does what, what goes wrong, constraints such as budget, deadline or systems that must stay), not about feature preferences. At most one question asks which feature or technology the client wants.
 - A4: Marks at least 3 assumptions explicitly where information is missing, and for each says what happens if it is wrong or how it will be validated.
 - A5: Names the users the first release serves AND names at least one user group that is not served in the first release, with a reason.
 - A6: Gives an explicit list of what is in the first release, where each item is tied to a named problem from the brief.
@@ -17,4 +17,4 @@ Source: the criteria of a typical agency BA assignment (discovery, scope, delive
 - A13: Lists at least 2 risks and at least 1 dependency on the client.
 - A14: Respects the fixed constraint in the brief (the named accounting or payroll systems stay).
 - A15: Presents the scope decision as a proposal for the business analyst or the client to confirm, not as a final decision.
-- A16: Contains no cost estimates and no dated project plan.
+- A16: Contains no cost estimates (figures for what the work will cost) and no dated project plan (a schedule of work with dates or durations per phase). Stating the client's own deadline or the document date is allowed.

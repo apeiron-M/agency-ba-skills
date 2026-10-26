@@ -1,6 +1,6 @@
 # agency-ba-skills
 
-Universal BA workflow skills for agency work (outside Powerhouse), plus the evaluation lab that tests them.
+BA workflow skills for agency and consulting work, plus the evaluation lab that tests them.
 
 | Skill | Stage |
 |---|---|

@@ -1,13 +1,13 @@
 ---
 name: agency-business-analyst
-description: "Analyst stage of the Agency BA workflow, the universal version of the Apeiron flow for client work outside Powerhouse. Turns a vague client idea, brief or stakeholder input into prioritised questions for the client, an assumptions register, a scope decision (first release in, out, why, phasing) and testable requirements that both the client and the delivery team can follow. Use when (1) a client brings a vague idea, brief or RFP, (2) questions for the client are needed in priority order, (3) MVP scope, phasing or build / buy / process-change options must be decided, (4) a first-release proposal is needed, (5) the client brings new information that may change scope, or (6) any new agency engagement or initiative starts. Triggers on: client brief, discovery, intake, questions for the client, MVP, first release, scope, proposal, requirements, stakeholders, assumptions, new client information, scope change."
+description: "Use when a client brings a vague idea, brief or RFP and you need discovery questions, assumptions, a first-release (MVP) scope with in, out and phasing, requirements or success measures, or when new client information may change scope. Agency and consulting BA work, any domain."
 ---
 
 # Agency Business Analyst
 
 **Stage 1 of the Agency BA workflow.** From a vague client idea to a scope decision and requirements that a client can sign off and a delivery team can start from.
 
-Universal version of `apeiron-business-analyst`: same stages, same helper skills, no Powerhouse assumptions. In a Powerhouse repo (`document-models/`, `powervetra`) use the `apeiron-*` family instead.
+Works in any repo and any domain. If the repo has its own stack- or domain-specific skills, use them for those details.
 
 ## Role
 
@@ -25,17 +25,19 @@ Inputs: the client's brief, call notes, emails, stakeholder and SME input, and t
         [agency-coordinator] tracks dependencies at every stage
 ```
 
-## Delegated skills
+## Helpers
 
-| Skill | When to use |
-|---|---|
-| `requirements-clarity` | The idea is vague: 100-point clarity score, question rounds until 90 or more, or until every remaining gap is written down as an assumption |
-| `faion-business-analyst` | Method support: `stakeholder-analysis`, `elicitation-techniques`, `strategy-analysis` (current vs future state, gaps), `solution-assessment`, `requirements-prioritization` |
-| `agile-product-owner` | Scope needs expressing as epics for a backlog |
-| `pricing-strategy` | The client's product involves pricing, packaging or monetisation |
-| `agency-coordinator` | External dependencies found: register owner, deadline, escalation trigger |
-| `visual-explainer` | A current-state or scope picture helps the client follow |
-| `arscontexta:ask` | Only if a knowledge vault exists for this client or domain |
+Read a helper only when the step needs it. They are files, so this works with or without a Skill tool.
+
+| Helper | When | Where |
+|---|---|---|
+| Clarity score | Intake, always | Score inline, 25 points each: functional clarity, technical specificity, implementation completeness, business context. Method in `~/.claude/skills/requirements-clarity/SKILL.md`: use its rubric only, not its PRD output or its rule to keep asking until 90 |
+| BA methods | Stakeholder map, elicitation, current vs future state, options, prioritisation | `~/.claude/skills/faion-business-analyst/<topic>/checklist.md` and `templates.md`; topics `stakeholder-analysis`, `elicitation-techniques`, `strategy-analysis`, `solution-assessment`, `requirements-prioritization`. Open the topic folder directly: its router points at sub-skills that are not installed |
+| Epics | Scope must become a backlog | `~/.claude/skills/agile-product-owner/SKILL.md` |
+| Pricing | The client's product involves pricing or packaging | `~/.claude/skills/pricing-strategy/SKILL.md` |
+| Live technique | Working through intake or options live with the BA or client | superpowers `brainstorming`: one question at a time, 2 or 3 options with trade-offs and a recommendation. Stop there; do not follow it into design documents or implementation plans |
+| `agency-coordinator` | External dependencies found | Register owner, deadline, escalation trigger |
+| `visual-explainer` | A current-state or scope picture helps the client | Diagram |
 
 ## Modes
 
@@ -69,14 +71,14 @@ Choose one at intake and say which.
 Capture in the client's words, then restate in yours:
 
 1. **Problem or opportunity**: one sentence, in business terms.
-2. **Driver and deadline**: why now, and the date that matters ("by spring", "in three months").
+2. **Driver and deadline**: why now, and the date that matters ("before the busy season", "in four months").
 3. **Who is affected**: users, staff roles, the client's customers, finance, outside parties.
 4. **Today**: how the work is done now (phone, email, spreadsheets, paper, existing tools) and each named pain with its evidence: how often, what it costs.
 5. **Fixed constraints**: what must stay (for example an accounting system), budget, compliance.
 6. **Success**: what would make the client say it worked.
 7. **Technology asks**: anything the client wants by name ("AI", "an app", "a platform"). Record it as a request, not a requirement (Step 4).
 
-Score clarity with `requirements-clarity`. Below 90, go to Step 2. Whatever stays unanswered becomes an assumption.
+Score clarity (see Helpers). Below 90, go to Step 2. Whatever stays unanswered becomes an assumption.
 
 ### Step 2: Questions and assumptions
 
@@ -90,12 +92,12 @@ Use [discovery-template.md](references/discovery-template.md).
 
 ### Step 3: Users and needs
 
-Only the users the first release serves. For each: who they are, what they do today, the one or two needs this release must meet. **Say who is not served yet, and why.** For a full map use `faion-business-analyst` (`stakeholder-analysis`).
+Only the users the first release serves. For each: who they are, what they do today, the one or two needs this release must meet. **Say who is not served yet, and why.** For a full map, use the `stakeholder-analysis` helper.
 
 ### Step 4: Options and scope
 
 1. **Pains to causes.** Several named problems often share one cause (no single source of truth, a manual hand-off, missing data). Solve causes.
-2. **Options per cause**: custom development, an existing tool, configuring what the client has, a process change, or a mix. **Pick what solves the problem, not what sounds biggest.** Note what each option asks of the client's people, not just of the budget.
+2. **Options per cause**: custom development, an existing tool, configuring what the client has, a process change, or a mix. **Choose the option that solves the problem, not the most impressive one.** Note what each option asks of the client's people, not just of the budget.
 3. **Technology asks**: for each, does it solve a named problem now? Answer yes, not yet, or no, and defend it. "Not yet" names the data or process the first release must produce first.
 4. **Scope decision** (PROPOSED until the BA confirms):
    - **In**: each item and the named problem it solves.
@@ -103,7 +105,7 @@ Only the users the first release serves. For each: who they are, what they do to
    - **Why this order**: tied to the deadline driver.
    - **After the first release**: 2 or 3 rough phases. No dates or costs unless asked.
 
-When the call is close, use `faion-business-analyst` (`requirements-prioritization`, `solution-assessment`).
+When the call is close, use the `requirements-prioritization` and `solution-assessment` helpers.
 
 ### Step 5: Requirements
 
@@ -132,7 +134,7 @@ When the client adds or changes information (a call, an email, a live session):
 3. Show the delta: what moves in, what moves out, what stays, what the client gives up. **Hold the deadline unless the client moves it: trade scope, not quality.**
 4. Update the registers and the requirements, bump the version, and flag affected stories for `agency-architect`.
 
-In a live session, answer with the trade-off first ("if X is in by spring, Y moves to phase 2") and update the documents afterwards.
+In a live session, answer with the trade-off first ("if X goes into the first release, Y moves to phase 2") and update the documents afterwards.
 
 ### Step 8: Record AI use and persist
 
@@ -144,7 +146,7 @@ In a live session, answer with the trade-off first ("if X is in by spring, Y mov
 
 - **Two audiences.** The client reads problem, scope and value in plain language. The delivery team reads precise, testable statements. Say each thing once, at the level its reader needs.
 - Mark **[Assumption]** and **[To validate with {client}]** inline.
-- Clear choices beat a long list. Cut anything that does not change a decision.
+- Decide and say why: a short list of firm choices is worth more than a complete one. Cut anything that does not change a decision.
 - Follow the repo's language rules (`CLAUDE.md`): spelling, tone, banned punctuation.
 
 ## Core rule

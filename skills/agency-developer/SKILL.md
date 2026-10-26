@@ -1,13 +1,11 @@
 ---
 name: agency-developer
-description: "Build stage of the Agency BA workflow, the universal version of apeiron-developer, used only when you have access to the agency's codebase and stack. Implements user stories from an approved handover pack, story by story, following the repo's own conventions and quality checks, and hands off to review with the status of every acceptance criterion. Use when (1) a handover pack is approved and you have the agency's repo, (2) a story needs implementing or a prototype must be built in the real stack, or (3) acceptance criteria need turning into tests. Do not use without stack access: the handover pack is then the deliverable. Triggers on: implement story, build feature, implement spec, prototype in the stack, turn acceptance criteria into tests."
+description: "Use when an approved handover must be built inside the agency's own codebase or stack, or acceptance criteria must become tests. Not for prototypes, and not without access to the stack."
 ---
 
 # Agency Developer
 
 **Stage 3 of the Agency BA workflow, and optional.** It runs only when you work inside the agency's stack. Without access, the handover pack from `agency-architect` is the end of the line, and that is normal for a BA engagement.
-
-Universal version of `apeiron-developer`. If a stack-specific family exists for the repo, use it instead: for Powerhouse, `apeiron-developer` with `powervetra`.
 
 ## Gate (Step 0)
 
@@ -32,16 +30,20 @@ Input: the handover pack. Output: working code that passes the repo's own checks
    input: handover pack     output: implementation + criteria status
 ```
 
-## Delegated skills
+## Helpers
 
-| Skill | When to use |
+Stack-specific skills in the repo come first: they beat generic advice. superpowers skills live in `~/.claude/skills/superpowers-*` or in the superpowers plugin; read their SKILL.md.
+
+| Helper | When |
 |---|---|
-| Stack skills present in the repo | Always first: they beat generic advice |
-| `frontend-design` | UI that must look intentional, beyond basic layout |
-| `react-best-practices` | React or Next.js work |
-| `webapp-testing` | Check behaviour in a browser, screenshots, interaction tests |
-| `gitnexus-exploring`, `gitnexus-debugging`, `gitnexus-refactoring` | Navigating, debugging or safely refactoring an indexed codebase |
-| `visual-explainer` | Explaining a change to the team |
+| superpowers `writing-plans` | Turn the slice's stories into a step-by-step implementation plan before coding |
+| superpowers `test-driven-development` | Every story: acceptance criteria and edge cases become failing tests first |
+| superpowers `subagent-driven-development` | Several independent stories: one subagent per story, spec review then quality review |
+| superpowers `systematic-debugging` (if installed) | A test or behaviour fails and the cause is unclear |
+| superpowers `verification-before-completion` | Before saying anything is done: run the checks and show the output |
+| `frontend-design`, `react-best-practices` | UI work; React or Next.js |
+| `webapp-testing` | Check behaviour in a browser |
+| `gitnexus-exploring`, `gitnexus-debugging`, `gitnexus-refactoring` | Navigating, debugging or refactoring an indexed codebase |
 | `agency-coordinator` | Before starting: upstream dependencies delivered? |
 
 ## Process
@@ -62,14 +64,14 @@ If a convention conflicts with the spec, flag it before writing code.
 
 ### Step 3: Implement story by story
 
-1. Turn the acceptance criteria and edge cases into tests first, where the repo has tests.
+1. Turn the acceptance criteria and edge cases into failing tests first, where the repo has tests (superpowers `test-driven-development`).
 2. Implement the smallest change that meets them. **No features the spec does not ask for.**
 3. One story is one reviewable change.
 4. Never commit secrets, client data or credentials.
 
 ### Step 4: Quality gate
 
-Run the repo's own checks. Fix every failure before handoff. **Never hand off failing code.**
+Run the repo's own checks. Fix every failure before handoff. **Never hand off failing code**, and never claim a pass you did not see: show the command output.
 
 ### Step 5: Handoff
 
