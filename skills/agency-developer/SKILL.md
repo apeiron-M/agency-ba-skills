@@ -17,6 +17,8 @@ All three, or stop and say which is missing:
 
 A throwaway clickable prototype is not this stage: wireframe it in `agency-architect` with Frame0, Penpot or `visual-explainer`.
 
+**When the gate fails, the whole reply is under 200 words**, in three parts: what is missing (the failed conditions), what you can do now (handover pack, wireframes, readiness review), and what you need to start. No question lists and no critique of the requirements in this reply.
+
 ## Role
 
 Input: the handover pack. Output: working code that passes the repo's own checks, with an acceptance-criteria status per story.
