@@ -41,6 +41,8 @@ Each item needs a specific deliverable, a **named person** (not "the client" or 
 
 ## Workflows
 
+**Keep the whole reply under about 900 words**: alerts first, then today's actions in order, then the readiness view, then the drafts.
+
 ### 1. Register (start of an engagement)
 
 Ask the human: what does this depend on, who exactly owns each item, and what is the next hard date (workshop, presentation, handover, sprint, launch)? Create the register and confirm it with the human.
