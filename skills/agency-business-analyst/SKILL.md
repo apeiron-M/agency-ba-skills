@@ -125,6 +125,17 @@ Write `docs/requirements/{initiative}-requirements.md` (or the repo's equivalent
 3. Recommend `agency-architect` for the flow, stories and developer handover.
 4. In proposal mode, the client part of a presentation comes from this document (problem, scope, value). The delivery part comes from the Architect stage.
 
+**Proposal mode: the deliverable is this, in this order, about 2,000 words in total.**
+
+1. **Questions for the client**: one table of 5 to 10 rows, ranked by how much the answer could change scope. Columns: question, why it matters, assumption used until answered. More than 10 candidates? Keep the 10 with the biggest scope impact; the rest become assumptions.
+2. **Users**: who the first release serves; who it does not serve yet, and why.
+3. **Scope** (PROPOSED): options considered for the main causes (custom build, existing tool, process change) and the choice; in (item, problem it solves); out (item, reason); why this order, tied to the deadline; after the first release, 2 or 3 phases named by what they deliver, with no dates, durations or costs.
+4. **Technology ask**: yes, not yet or no, and why.
+5. **Success measures**: 3 to 5 rows: measure, baseline or "measure in week 1", target, problem it proves solved.
+6. **Assumptions, risks, dependencies**: one table with owner and how each is validated.
+7. **Requirements for the team**: FR table (ID, statement, user, problem), then data and integrations in a few lines each.
+8. **Handoff notes** for `agency-architect`.
+
 ### Step 7: Change intake (new client information)
 
 When the client adds or changes information (a call, an email, a live session):
