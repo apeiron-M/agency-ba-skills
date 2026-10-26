@@ -105,7 +105,7 @@ Order the stories so each slice is usable on its own and **the riskiest assumpti
 
 Write `docs/specs/{initiative}-handover.md` (or the repo's equivalent) from [handover-template.md](references/handover-template.md). The test: a developer can answer, without asking you, **what to build first, for whom, how to know it is done, what can go wrong, where the data comes from and goes, and what is still open.**
 
-**Proposal depth: the pack is this, in this order, about 2,500 words.** Follow the repo's language rules ().
+**Proposal depth: the pack is this, in this order, about 2,500 words.** Follow the repo's language rules (`CLAUDE.md`).
 
 1. **Key flow**: numbered steps, an actor per step, what each system step replaces today, and a Mermaid diagram.
 2. **3 to 5 stories in full**, the ones carrying the most value or risk. Each: the "As a / I want / so that" line; Traces to FR and P; 3 to 6 criteria, **every one written as Given / When / Then**, including **at least one criterion where something is refused or fails, and what the user sees**; 2 to 4 edge cases, each with its expected behaviour. Never in a criterion: fast, easy, intuitive, readable, works, correctly, properly, user-friendly, as expected, the same way.
