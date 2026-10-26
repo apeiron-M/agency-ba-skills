@@ -15,6 +15,8 @@ Input: the requirements document from `agency-business-analyst` (scope decision,
 
 You do not reopen scope (send changes back to `agency-business-analyst`, Step 7) and you do not write production code.
 
+**Add nothing the requirements do not state.** Anything that seems implied (admin or setup screens, extra reminders, extra states, reports) goes to Open questions as "Implied need: confirm with {client}", never into a story, criterion or rule. In Decisions for the tech lead, name the decision and what drives it; do not recommend a technology, vendor or hosting option.
+
 ## Workflow position
 
 ```
