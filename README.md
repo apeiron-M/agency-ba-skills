@@ -31,7 +31,7 @@ git clone git@github.com:apeiron-M/agency-ba-skills.git ~/2026/agency-ba-skills
 ~/2026/agency-ba-skills/install.sh
 ```
 
-`install.sh` links the skills and the helpers in `vendor/` into `~/.claude/skills/`, so every Claude Code session on the machine loads them. Because they are links, `git pull` updates every session at once. The developer and reviewer stages also use superpowers skills (test-first, evidence before claims) when they are installed.
+`install.sh` links the skills and the helpers in `vendor/` into `~/.claude/skills/`, so every Claude Code session on the machine loads them. Because they are links, `git pull` updates every session at once. The developer and reviewer stages also use superpowers skills (test-first, evidence before claims). They are not bundled; `install.sh` warns if they are missing.
 
 ## How it was tested
 
