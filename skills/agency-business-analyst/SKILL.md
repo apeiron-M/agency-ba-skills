@@ -31,7 +31,7 @@ Read a helper only when the step needs it. They are files, so this works with or
 
 | Helper | When | Where |
 |---|---|---|
-| Clarity score | Intake, always | Score inline, 25 points each: functional clarity, technical specificity, implementation completeness, business context. Method in `~/.claude/skills/requirements-clarity/SKILL.md`: use its rubric only, not its PRD output or its rule to keep asking until 90 |
+| Clarity score | Intake, always | Score inline out of 100: functional clarity 30, technical specificity 25, implementation completeness 25, business context 20. Method in `~/.claude/skills/requirements-clarity/SKILL.md`: use its rubric only, not its PRD output or its rule to keep asking until 90 |
 | BA methods | Stakeholder map, elicitation, current vs future state, options, prioritisation | `~/.claude/skills/faion-business-analyst/<topic>/checklist.md` and `templates.md`; topics `stakeholder-analysis`, `elicitation-techniques`, `strategy-analysis`, `solution-assessment`, `requirements-prioritization`. Open the topic folder directly: its router points at sub-skills that are not installed |
 | Epics | Scope must become a backlog | `~/.claude/skills/agile-product-owner/SKILL.md` |
 | Pricing | The client's product involves pricing or packaging | `~/.claude/skills/pricing-strategy/SKILL.md` |
