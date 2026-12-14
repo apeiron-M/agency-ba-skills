@@ -2,6 +2,8 @@
 
 A business analysis pipeline for agency and consulting work, built as Claude Code skills. It takes a vague client idea to a scope decision, a developer handover the delivery team can build from, and a readiness check before every client session. Every stage is tested against a no-skill baseline, and only changes that measurably improve it are kept.
 
+The pipeline is stack-agnostic: nothing in it assumes a platform, and the build stage works in whatever stack the delivery team uses.
+
 ## The pipeline
 
 | Stage | Command | Produces |
@@ -31,7 +33,7 @@ git clone git@github.com:apeiron-M/agency-ba-skills.git ~/2026/agency-ba-skills
 ~/2026/agency-ba-skills/install.sh
 ```
 
-`install.sh` links the skills and the helpers in `vendor/` into `~/.claude/skills/`, so every Claude Code session on the machine loads them. Because they are links, `git pull` updates every session at once. The developer and reviewer stages also use superpowers skills (test-first, evidence before claims). They are not bundled; `install.sh` warns if they are missing.
+`install.sh` links the skills into `~/.claude/skills/`, so every Claude Code session on the machine loads them. Because they are links, `git pull` updates every session at once. The developer and reviewer stages also use superpowers skills (test-first, evidence before claims). They are not bundled; `install.sh` warns if they are missing.
 
 ## How it was tested
 
@@ -85,7 +87,6 @@ Measurement was corrected along the way, and logged: single judge calls proved n
 | Path | Contents |
 |---|---|
 | `skills/` | The five stages |
-| `vendor/` | Helper skills the stages read (see `vendor/NOTICE.md`) |
 | `evals/` | Scenarios, rubrics, `bench.py` (stage tests), `simulate.py` (end-to-end run), `program.md` (the loop), `results.tsv` (history) |
 | `examples/` | A full simulated engagement |
 | `install.sh` | Links everything into `~/.claude/skills/` |
@@ -98,4 +99,18 @@ python3 bench.py --stages architect --variants skill --tag my-change --desc "wha
 python3 simulate.py --tag e2e
 ```
 
-Private repository: the vendored helpers carry no licence. Do not make it public.
+## Helper skills (not included)
+
+The stages also read five third-party helper skills from `~/.claude/skills/`. They are not in this repository because they came with no licence and their source could not be traced. Install your own copies under the same names to use those steps.
+
+| Skill | Used by | For |
+|---|---|---|
+| `requirements-clarity` | business analyst | Clarity scoring rubric |
+| `faion-business-analyst` | analyst, architect, reviewer | BA method checklists and templates |
+| `agile-product-owner` | analyst, architect, reviewer, coordinator | INVEST stories, epics, backlog |
+| `pricing-strategy` | business analyst | When the client's product involves pricing |
+| `frontend-to-backend-requirements` | architect, reviewer | Screen data needs |
+
+## Related
+
+[apeiron-skills](https://github.com/apeiron-M/apeiron-skills) is the Powerhouse-specific version of this pipeline. It specifies and builds Powerhouse document models, reducers, editors and subgraphs, and follows Powerhouse's patterns and delivery lifecycle.

@@ -1,2 +1,5 @@
 evals/runs/
 __pycache__/
+
+# Third-party helper skills: kept locally, not published (no licence)
+vendor/

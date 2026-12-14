@@ -7,6 +7,7 @@ dest="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
 force="${1:-}"
 mkdir -p "$dest"
 for dir in "$repo"/skills/*/ "$repo"/vendor/*/; do
+  [ -d "$dir" ] || continue
   name="$(basename "$dir")"; target="$dest/$name"
   if [ -L "$target" ]; then rm "$target"
   elif [ -e "$target" ]; then
